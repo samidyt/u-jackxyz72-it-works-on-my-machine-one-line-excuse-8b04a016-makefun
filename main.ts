@@ -1,24 +1,30 @@
-// It Works on My Machine: One Line Excuse — make.fun entry.
-// Deterministic: writes one fixed line to <output>/entry.txt.
-// No randomness, no clock, no network, no environment-dependent output.
-import { mkdirSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+// "It Works on My Machine: One Line Excuse" — make.fun entry.
+//
+// The grader runs this program (Node 22, standard library only, no
+// network) and reads one line from /output/entry.txt. Outside the
+// grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
+//   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
+//
+// Gate (RULES.txt): /output/entry.txt must be UTF-8 text of 1-200
+// characters, not only whitespace. The program checks its own output
+// against that gate and fails loudly rather than handing in a bad entry.
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
 
-const FIRST_CLAUSE =
-  "The cache on my laptop had been lying to me since Tuesday;";
-const SECOND_CLAUSE =
-  " it expired at 3 a.m. while the CEO watched the demo die.";
-const ENTRY = FIRST_CLAUSE + SECOND_CLAUSE;
+const LINE =
+  'The cache on my laptop had been lying to me since Tuesday; it expired at 3 a.m. while the CEO watched the demo die.';
 
-// Gate: the sealed scorer only accepts 1–200 UTF-8 characters, one line,
-// no trailing newline. Fail loudly instead of writing an invalid entry.
-if (ENTRY.length < 1 || ENTRY.length > 200) {
-  throw new Error(`entry length ${ENTRY.length} outside 1–200 characters`);
+const OUT_DIR = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+
+const length = [...LINE].length;
+if (length < 1 || length > 200) {
+  throw new Error(`entry is ${length} chars, gate needs 1-200`);
 }
-if (ENTRY.includes("\n") || ENTRY.trim() !== ENTRY) {
-  throw new Error("entry must be a single line with no surrounding whitespace");
+if (!/\S/.test(LINE)) throw new Error('entry is only whitespace');
+if (LINE.includes('\n') || LINE.includes('\r')) {
+  throw new Error('entry must be exactly one line');
 }
 
-const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-mkdirSync(outDir, { recursive: true });
-writeFileSync(join(outDir, "entry.txt"), ENTRY, "utf8");
+mkdirSync(OUT_DIR, { recursive: true });
+writeFileSync(join(OUT_DIR, 'entry.txt'), LINE, 'utf8');
+console.log(`wrote entry.txt (${length} chars)`);
