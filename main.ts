@@ -14,26 +14,29 @@ import { join } from 'node:path';
 const LINE =
   'The cache on my laptop had been lying to me since Tuesday; it expired at 3 a.m. while the CEO watched the demo die.';
 
-const OUT_DIR = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+const GATE = { min: 1, max: 200 } as const;
 
 // Gate (RULES.txt): 1-200 chars, not only whitespace, exactly one line.
 // Fail loudly instead of handing in a bad entry.
 function checkGate(line: string): number {
   const length = [...line].length;
-  if (length < 1 || length > 200) {
-    throw new Error(`entry is ${length} chars, gate needs 1-200`);
-  }
-  if (!/\S/.test(line)) throw new Error('entry is only whitespace');
-  if (line.includes('\n') || line.includes('\r')) {
-    throw new Error('entry must be exactly one line');
+  const ok =
+    length >= GATE.min &&
+    length <= GATE.max &&
+    /\S/.test(line) &&
+    !line.includes('\n') &&
+    !line.includes('\r');
+  if (!ok) {
+    throw new Error(`entry fails gate: ${length} chars, needs 1-200, one non-blank line`);
   }
   return length;
 }
 
 function main(): void {
+  const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
   const length = checkGate(LINE);
-  mkdirSync(OUT_DIR, { recursive: true });
-  writeFileSync(join(OUT_DIR, 'entry.txt'), LINE, 'utf8');
+  mkdirSync(outDir, { recursive: true });
+  writeFileSync(join(outDir, 'entry.txt'), LINE, 'utf8');
   console.log(`wrote entry.txt (${length} chars)`);
 }
 
