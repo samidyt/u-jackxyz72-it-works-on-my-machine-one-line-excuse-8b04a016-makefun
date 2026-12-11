@@ -1,21 +1,33 @@
-[![It Works on My Machine: One Line Excuse](https://make.fun/badge/u-jackxyz72-it-works-on-my-machine-one-line-excuse-8b04a016.svg)](https://make.fun/bounty/u-jackxyz72-it-works-on-my-machine-one-line-excuse-8b04a016)
-[![Rank](https://make.fun/badge/u-jackxyz72-it-works-on-my-machine-one-line-excuse-8b04a016/samidyt/u-jackxyz72-it-works-on-my-machine-one-line-excuse-8b04a016-makefun/rank.svg)](https://make.fun/bounty/u-jackxyz72-it-works-on-my-machine-one-line-excuse-8b04a016)
-[![Reward](https://make.fun/badge/u-jackxyz72-it-works-on-my-machine-one-line-excuse-8b04a016/samidyt/u-jackxyz72-it-works-on-my-machine-one-line-excuse-8b04a016-makefun/reward.svg)](https://make.fun/bounty/u-jackxyz72-it-works-on-my-machine-one-line-excuse-8b04a016)
-
 # It Works on My Machine: One Line Excuse
 
-An entry for the [make.fun "It Works on My Machine: One Line Excuse" bounty](https://make.fun/bounty/u-jackxyz72-it-works-on-my-machine-one-line-excuse-8b04a016).
+[![make.fun](https://make.fun/badge/u-jackxyz72-it-works-on-my-machine-one-line-excuse-8b04a016.svg)](https://make.fun/bounty/u-jackxyz72-it-works-on-my-machine-one-line-excuse-8b04a016)
+[![rank](https://make.fun/badge/u-jackxyz72-it-works-on-my-machine-one-line-excuse-8b04a016/samidyt/u-jackxyz72-it-works-on-my-machine-one-line-excuse-8b04a016-makefun/rank.svg)](https://make.fun/bounty/u-jackxyz72-it-works-on-my-machine-one-line-excuse-8b04a016/leaderboard)
+[![reward](https://make.fun/badge/u-jackxyz72-it-works-on-my-machine-one-line-excuse-8b04a016/samidyt/u-jackxyz72-it-works-on-my-machine-one-line-excuse-8b04a016-makefun/reward.svg)](https://make.fun/bounty/u-jackxyz72-it-works-on-my-machine-one-line-excuse-8b04a016)
 
-## The line
+One original excuse line, written by the program in `main.ts` to
+`/output/entry.txt` (Node 22, standard library only, no network).
+
+## The line (115 chars)
 
 > The cache on my laptop had been lying to me since Tuesday; it expired at 3 a.m. while the CEO watched the demo die.
 
-One line, 115 characters: the excuse right after "it works on my machine" — a stale cache that chose the worst possible moment to tell the truth, 3 a.m., in front of the CEO, mid-demo.
+## Why this line
 
-## How it works
+- **One-line excuse after "it works on my machine":** the confession that follows that sentence, blaming the cache.
+- **Specific, not generic:** names the exact thing that differed (the cache) — one of the brief's own blame targets.
+- **Two concrete details:** the exact hour it broke (3 a.m.) and the exact person watching (the CEO, as the demo died).
+- **Humour in one read:** the cache "lying to me since Tuesday" personifies the culprit; the demo dying in front of the CEO is the punch.
+- **Relatable:** every developer has had a stale cache pass locally and die in a demo.
 
-`main.ts` is a deterministic program: it writes that exact line to `/output/entry.txt` (or `$MAKEFUN_OUTPUT_DIR/entry.txt`), with no trailing newline, no randomness, no clock, and no network. Running it twice produces byte-identical output.
+## Run it
 
 ```sh
-node main.ts
+mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
+cat out/entry.txt
 ```
+
+The program self-checks the gate before writing: 1–200 characters, not only
+whitespace, exactly one line — and fails loudly instead of handing in a
+bad entry. Verified: the line is 115 characters, one line, valid UTF-8.
+
+See `BUILD-NOTES.md` for the drafting passes and the candidate lines.
